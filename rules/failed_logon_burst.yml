@@ -1,0 +1,18 @@
+title: Multiple Failed Logons
+id: 7b2d8b8f-1a0f-4f5a-a111-202612170003
+status: experimental
+description: Detects burst of failed logons from same source
+author: wayrongod
+date: 2026/12/17
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  timeframe: 5m
+  condition: selection | count() by IpAddress > 10
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110

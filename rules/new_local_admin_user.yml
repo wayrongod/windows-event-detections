@@ -1,0 +1,19 @@
+title: User Added To Local Administrators Group
+id: 7b2d8b8f-1a0f-4f5a-a111-202612170001
+status: experimental
+description: Detects when a user is added to a local Administrators group
+author: wayrongod
+date: 2026/12/17
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetUserName|contains:
+      - 'Administr'
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098
